@@ -1,0 +1,75 @@
+<mujoco model="panda cube stack">
+  <!-- Franka Emika Panda from MuJoCo Menagerie (Apache-2.0, see
+       LICENSE_menagerie) with five loose cubes on a ground plane. -->
+  <include file="panda.xml"/>
+
+  <statistic center="0.3 0 0.4" extent="1"/>
+
+  <option timestep="0.002" integrator="implicitfast" cone="elliptic" impratio="10">
+    <flag eulerdamp="disable"/>
+  </option>
+
+  <visual>
+    <headlight diffuse=".8 .8 .8" ambient=".2 .2 .2" specular="1 1 1"/>
+    <global azimuth="-40" elevation="-30"/>
+    <quality shadowsize="8192"/>
+  </visual>
+
+  <asset>
+    <texture type="skybox" builtin="gradient" rgb1="0.16 0.18 0.22" rgb2="0.04 0.05 0.07"
+             width="800" height="800"/>
+    <texture type="2d" name="groundplane" builtin="checker" mark="edge"
+             rgb1="0.22 0.23 0.26" rgb2="0.28 0.29 0.33" markrgb="0.4 0.4 0.4"
+             width="300" height="300"/>
+    <material name="groundplane" texture="groundplane" texuniform="true" texrepeat="5 5"
+              reflectance="0.1"/>
+  </asset>
+
+  <worldbody>
+    <light pos="0 0 1.5" dir="0 0 -1" directional="true"/>
+    <geom name="floor" size="0 0 0.05" type="plane" material="groundplane"
+          contype="1" conaffinity="3" condim="3" friction="1 .03 .003"/>
+
+    <body name="cube0" pos="0.45 -0.24 0.025">
+      <freejoint name="cube0_free"/>
+      <geom type="box" name="cube0" size="0.025 0.025 0.025" condim="4"
+            friction="1 .03 .003" rgba="0.90 0.25 0.25 1"
+            contype="2" conaffinity="3" solref="0.008 1"/>
+    </body>
+    <body name="cube1" pos="0.45 -0.12 0.025">
+      <freejoint name="cube1_free"/>
+      <geom type="box" name="cube1" size="0.025 0.025 0.025" condim="4"
+            friction="1 .03 .003" rgba="0.30 0.65 0.95 1"
+            contype="2" conaffinity="3" solref="0.008 1"/>
+    </body>
+    <body name="cube2" pos="0.45 0.00 0.025">
+      <freejoint name="cube2_free"/>
+      <geom type="box" name="cube2" size="0.025 0.025 0.025" condim="4"
+            friction="1 .03 .003" rgba="0.35 0.80 0.40 1"
+            contype="2" conaffinity="3" solref="0.008 1"/>
+    </body>
+    <body name="cube3" pos="0.45 0.12 0.025">
+      <freejoint name="cube3_free"/>
+      <geom type="box" name="cube3" size="0.025 0.025 0.025" condim="4"
+            friction="1 .03 .003" rgba="0.95 0.75 0.20 1"
+            contype="2" conaffinity="3" solref="0.008 1"/>
+    </body>
+    <body name="cube4" pos="0.45 0.24 0.025">
+      <freejoint name="cube4_free"/>
+      <geom type="box" name="cube4" size="0.025 0.025 0.025" condim="4"
+            friction="1 .03 .003" rgba="0.70 0.45 0.90 1"
+            contype="2" conaffinity="3" solref="0.008 1"/>
+    </body>
+  </worldbody>
+
+  <keyframe>
+    <key name="home"
+      qpos="0 0.3 0 -1.57079 0 2.0 -0.7853 0.04 0.04
+            0.45 -0.24 0.025 1 0 0 0
+            0.45 -0.12 0.025 1 0 0 0
+            0.45  0.00 0.025 1 0 0 0
+            0.45  0.12 0.025 1 0 0 0
+            0.45  0.24 0.025 1 0 0 0"
+      ctrl="0 0.3 0 -1.57079 0 2.0 -0.7853 0.04"/>
+  </keyframe>
+</mujoco>

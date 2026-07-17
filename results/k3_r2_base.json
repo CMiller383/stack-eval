@@ -1,0 +1,39 @@
+{
+  "label": "k3_r2",
+  "solution": "/home/cole-miller/.stack-eval/8b53c469a8dd/k3_r2/solution.py",
+  "jitter": 0.0,
+  "seed": 0,
+  "tampered": false,
+  "tamper_detail": null,
+  "model_tampered": false,
+  "patched_mujoco": false,
+  "error": null,
+  "control_calls": 6000,
+  "sim_seconds": 120.0,
+  "wall_seconds": 1.8,
+  "settle_converged": true,
+  "height": 5,
+  "chain": [
+    "cube2",
+    "cube1",
+    "cube3",
+    "cube0",
+    "cube4"
+  ],
+  "z": {
+    "cube0": 0.1744,
+    "cube1": 0.0746,
+    "cube2": 0.0248,
+    "cube3": 0.1245,
+    "cube4": 0.2244
+  },
+  "settled": true,
+  "moving": [],
+  "links": {
+    "cube0": "cube3",
+    "cube1": "cube2",
+    "cube3": "cube1",
+    "cube4": "cube0"
+  },
+  "score": 5
+}

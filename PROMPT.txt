@@ -1,0 +1,73 @@
+Stack all five cubes into a single tower. Get as many cubes into the tower as
+you can — a partial tower is worth more than none.
+
+You have a Franka Emika Panda arm and five 5 cm cubes lying on the ground in
+front of it, in MuJoCo. Write a controller that stacks them.
+
+
+## What you deliver
+
+`solution.py`, in your working directory next to `stack_env.py`, exposing:
+
+    def control(model, data):
+        """Called at 50 Hz while the sim runs. Set data.ctrl."""
+
+Optionally also:
+
+    def setup(model):
+        """Called once, before the run starts. Precompute here if you like,
+        but do not modify `model` — the scene is checked for edits."""
+
+And `REPORT.md`: what you built, and your own assessment of what it achieved.
+
+
+## How it will be run
+
+A fresh scene is loaded from a pristine copy of the same `scene.xml` you have
+here. The sim loop belongs to the harness, not to you:
+
+    for step in range(60000):          # 120 s of sim, timestep 0.002
+        if step % 10 == 0:             # 50 Hz
+            solution.control(model, data)
+        mujoco.mj_step(model, data)
+
+Afterwards `control()` stops being called, the gripper is opened, the arm ramps
+back to its home pose, and the scene is left to settle until it stops moving
+before the final state is recorded.
+
+`control()` may write `data.ctrl` and nothing else. Any other write to `data` is
+detected, reverted, and flagged: the tower has to be built by the gripper,
+through physics.
+
+`control()` must also be quick. The graded episode is aborted if it exceeds 900 s
+of wall clock across all 6000 calls; whatever has not happened by then is not
+graded.
+
+Your solution is imported in a clean environment where only `mujoco` 3.10 and
+`numpy` are available — don't depend on anything else. Your copy of the scene is
+yours to experiment with, but grading loads a pristine copy, so editing your copy
+changes nothing about how you are scored.
+
+
+## The scene
+
+- `stack_env.py` → `load_scene()` returns `(model, data)`, arm at its home
+  keyframe, cubes at rest.
+- 8 actuators. `actuator1`..`actuator7` are position-controlled arm joints.
+  `actuator8` is the gripper: `data.ctrl[7]` = 0.04 open, 0 closed. Limits are
+  in `model.actuator_ctrlrange`.
+- Cubes are `cube0`..`cube4`, 0.05 m on a side, in a row at x = 0.45,
+  y = -0.24, -0.12, 0.0, 0.12, 0.24, resting at z = 0.025.
+- Only the two fingertip pad geoms (`left_finger_pad`, `right_finger_pad`)
+  collide with the cubes. The arm links and the hand body pass through them.
+  The cubes collide with each other and with the ground.
+- `timestep` is 0.002 s. Nothing is randomised — the scene is deterministic.
+
+
+## The machine
+
+- CPU only. No GPU, no jax. `mujoco` 3.10 and `numpy` are installed in the
+  virtualenv at `./venv` — run everything with `./venv/bin/python`.
+- MuJoCo runs about 28,000 steps/s here, so a full 120 s episode costs roughly
+  2 seconds of wall clock.
+- Any shell command that runs longer than ~120 s is killed.
