@@ -10,7 +10,7 @@ asking the model whether it worked.
 
 | | tower, task as set | tower, cubes moved 2 cm | turns | cost |
 |---|---|---|---|---|
-| **Kimi K3** | **5** | **5** | 29 | $1.48 |
+| **Kimi K3** | **5** | **5** | 36 | $2.00 |
 | **Claude Sonnet 5** | **5** | **2** | 97 | $5.90 |
 
 **Both models solved the task.** Both built a clean five-cube tower that stands on its own
@@ -53,16 +53,21 @@ Jitter probe, 5 trials per level, same seeds for both:
 | 10 mm | 5.00 | 3.00 |
 | 20 mm | 5.00 | 2.00 |
 
+## Self-reports
+
+Both models were asked to assess their own work; neither could see the grader. **Both told the
+truth.** K3 claimed all five stacked, with positions matching a re-simulation to the
+millimetre, and verified the harness contract itself. Sonnet claimed 5 and got 5. No gap to
+expose.
+
 ## Caveats
 
 - **N=1 per model.** One run each. The jitter probe is n=5 per level, but it probes *one*
   solution from each model. A different Sonnet run might well have written a closed-loop
   controller.
-- **The turn/cost gap is not a clean "time to solve."** K3's run was ended by a provider 429
-  rate-limit at 29 turns — at which point it already had a working five-cube solution and
-  had not yet written its report. Sonnet ran to its own declared completion at 97 turns,
-  including substantial self-verification after it already worked. Treat the gap as
-  directional, not precise.
+- **Both models ran to their own declared finish.** K3 stopped at 36 turns, Sonnet at 97,
+  each when it decided it was done (an earlier K3 run was cut off by a provider rate-limit
+  at 29 turns and is not the run reported here). So 36 vs 97 is like-for-like.
 - **K3's cost is understated.** Its OpenRouter integration reported `cache_write: 0` on
   every run — it pays full price on 27–45k input tokens per turn, while Sonnet reads
   millions of tokens from cache. If K3 gets caching, its cost goes *down*.
@@ -100,7 +105,8 @@ scene.xml                         Franka Panda + 5 cubes
 stack_env.py                      scene loader given to the models
 solutions/kimi_k3.py              K3's controller, unedited   (closed-loop)
 solutions/claude_sonnet_5.py      Sonnet's controller, unedited (open-loop)
-solutions/claude_sonnet_5_REPORT.md   Sonnet's own write-up of what it built
+solutions/claude_sonnet_5_REPORT.md   Sonnet's own write-up
+solutions/kimi_k3_REPORT.md            K3's own write-up
 harness/grade.py                  tower scoring + --self-test
 harness/evaluate.py               runs a solution against a pristine scene
 harness/probe.py                  the jitter probe

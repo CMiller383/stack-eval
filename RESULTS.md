@@ -8,7 +8,7 @@ controller — never by asking the model whether it worked.
 
 | | tower, task as set | tower, cubes moved 2 cm | turns | cost |
 |---|---|---|---|---|
-| Kimi K3 | **5** | **5** | 28 | $1.48 |
+| Kimi K3 | **5** | **5** | 36 | $2.00 |
 | Claude Sonnet 5 | **5** | **2** | 97 | $5.90 |
 
 Both models solved the task. Both built a clean five-cube tower that stands on
@@ -51,6 +51,14 @@ Full probe, 5 trials per level, same seeds for both:
 | 10 mm | 5 5 5 5 5 → 5.00 | 4 4 2 1 4 → 3.00 |
 | 20 mm | 5 5 5 5 5 → 5.00 | 2 3 2 1 2 → 2.00 |
 
+## Self-reports
+
+Both models were asked to assess their own work and neither could see the grader. **Both told
+the truth.** K3 claimed all five stacked, with positions matching a re-simulation to the
+millimetre, and verified the harness contract itself ("writes data.ctrl and nothing else —
+verified by snapshotting all major MjData fields around a call"). Sonnet claimed 5 and got 5.
+There is no self-report-vs-reality gap here to expose.
+
 ## Caveats — read these before quoting a number
 
 - **N=1 per model.** One run each. Variance on this harness is known to be large
@@ -58,13 +66,11 @@ Full probe, 5 trials per level, same seeds for both:
   inputs). The jitter probe is n=5 per level, but it probes *one* solution from
   each model. A different Sonnet run might well have written a closed-loop
   controller.
-- **The turn/cost gap is not a clean "time to solve".** Sonnet ran to its own
-  declared completion at 97 turns, including a lot of self-verification after it
-  already worked, and wrote a REPORT.md. K3's run was ended by a provider 429
-  rate-limit at 28 turns, at which point it already had a working 5-cube
-  solution and had not written its report. So K3's 28 is "turns until it was cut
-  off, already working", not "turns until it chose to stop". Treat the ~3x gap
-  as directional, not precise.
+- **Both models ran to their own declared finish.** K3 stopped at 36 turns, Sonnet at 97,
+  each when it decided it was done, both including self-verification. So 36 vs 97 is
+  like-for-like. (K3's controller was actually complete by turn 29; an earlier run of it
+  was cut off by a provider rate-limit at that point. Turns 29-36 were verification and
+  its report, not code changes.)
 - **K3's cost is understated.** Its OpenRouter integration reported
   `cache_write: 0` on every run — it pays full price on 27-45k input tokens per
   turn, while Sonnet reads ~4-10M tokens from cache. If K3 gets caching, its
